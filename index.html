@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f2e9">
+  <title>給莊佾昀的一封信</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f2e9;
+      --ink: #332d2a;
+      --muted: #766b64;
+      --rose: #bc5264;
+      --rose-dark: #9c3d50;
+      --green: #526d5b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100svh;
+      margin: 0;
+      overflow: hidden;
+      color: var(--ink);
+      background: #26332e;
+      font-family: "Iowan Old Style", "Baskerville", "Palatino Linotype", "DFKai-SB", serif;
+    }
+
+    .page {
+      position: relative;
+      width: 100%;
+      min-height: 100svh;
+      overflow: hidden;
+      animation: arrive 850ms cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .letter {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-start;
+      padding: clamp(30px, 8vw, 100px);
+      color: #fffdf9;
+      text-shadow: 0 2px 18px #17201c70;
+    }
+
+    .letter::before {
+      position: absolute;
+      z-index: -1;
+      inset: 22% 0 0;
+      content: "";
+      background: linear-gradient(90deg, #18211d75 0%, #18211d24 66%, transparent 100%), linear-gradient(0deg, #18211dd9 0%, #18211d00 78%);
+    }
+
+    .eyebrow {
+      margin: 0 0 22px;
+      color: #f2d8ca;
+      font-family: "Trebuchet MS", sans-serif;
+      font-size: 11px;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      display: inline-block;
+      margin-right: 10px;
+      color: var(--rose);
+      content: "✿";
+      font-size: 15px;
+      vertical-align: -1px;
+    }
+
+    h1 {
+      margin: 0 0 26px;
+      color: #fffdf9;
+      font-size: clamp(36px, 5vw, 57px);
+      font-weight: 500;
+      line-height: 1.24;
+    }
+
+    .message {
+      max-width: 550px;
+      margin: 0;
+      color: #fffaf3;
+      font-size: clamp(18px, 2vw, 21px);
+      line-height: 1.9;
+    }
+
+    .question {
+      margin: 26px 0 0;
+      color: #fffdf9;
+      font-size: clamp(21px, 2.6vw, 27px);
+      line-height: 1.55;
+    }
+
+    .actions {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 58px;
+      margin-top: 30px;
+    }
+
+    button {
+      min-width: 112px;
+      min-height: 48px;
+      border: 1px solid transparent;
+      border-radius: 2px;
+      padding: 12px 24px;
+      font: 600 16px "Trebuchet MS", sans-serif;
+      cursor: pointer;
+      transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #526d5b88;
+      outline-offset: 4px;
+    }
+
+    #yes-button {
+      color: white;
+      background: var(--rose);
+      box-shadow: 0 5px 14px #bc526433;
+    }
+
+    #yes-button:hover { background: var(--rose-dark); transform: translateY(-2px); }
+
+    #no-button {
+      color: var(--muted);
+      border-color: #ded5cb;
+      background: transparent;
+    }
+
+    .hint {
+      margin: 14px 0 0;
+      color: #f4e5da;
+      font: 12px "Trebuchet MS", sans-serif;
+    }
+
+    .reply {
+      min-height: 28px;
+      margin: 20px 0 0;
+      color: #ffd2d4;
+      font-size: 18px;
+    }
+
+    .photo {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background-color: #52645a;
+      background-image: url("love%E7%85%A7%E7%89%87/%E5%B0%81%E9%9D%A2%E5%90%88%E7%85%A7.jpg"), url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=90");
+      background-position: center;
+      background-size: cover;
+    }
+
+    .photo::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: linear-gradient(180deg, #10171216 0%, transparent 34%, #10171232 100%);
+    }
+
+    .photo-note {
+      position: absolute;
+      z-index: 1;
+      right: clamp(24px, 5vw, 64px);
+      bottom: clamp(24px, 5vw, 56px);
+      max-width: 260px;
+      color: white;
+      font-size: 16px;
+      text-align: right;
+      text-shadow: 0 1px 8px #0006;
+    }
+
+    .heart {
+      position: fixed;
+      z-index: 10;
+      pointer-events: none;
+      animation: float-up 1800ms ease-out forwards;
+    }
+
+    .page.is-playing > .letter,
+    .page.is-playing > .photo { visibility: hidden; }
+
+    .memories {
+      position: absolute;
+      z-index: 5;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: clamp(24px, 5vw, 64px);
+      color: #fffdf9;
+      isolation: isolate;
+    }
+
+    .page.is-playing .memories { display: flex; }
+
+    .memory-image,
+    .memory-backdrop,
+    .memory-shade {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .memory-image {
+      object-fit: contain;
+      opacity: 0;
+      transform: scale(.99);
+      transition: opacity 600ms ease, transform 900ms cubic-bezier(.2,.8,.2,1);
+    }
+
+    .memory-image.is-loaded { opacity: 1; transform: scale(1); }
+
+    .memory-backdrop {
+      object-fit: cover;
+      filter: blur(24px) brightness(.52);
+      transform: scale(1.06);
+    }
+
+    .memory-shade {
+      background: linear-gradient(180deg, #101712b8 0%, #1017121c 30%, #10171212 53%, #101712e8 100%);
+    }
+
+    .memory-top,
+    .memory-bottom {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 1080px);
+      align-self: center;
+    }
+
+    .memory-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .memory-kicker {
+      margin: 0 0 8px;
+      color: #f2d8ca;
+      font: 11px "Trebuchet MS", sans-serif;
+      letter-spacing: 0;
+    }
+
+    .memory-count {
+      margin: 0;
+      font: 14px "Trebuchet MS", sans-serif;
+      letter-spacing: 0;
+    }
+
+    .memory-count span { color: #ffffffa6; }
+
+    .memory-return {
+      min-width: 0;
+      min-height: 40px;
+      padding: 8px 14px;
+      color: #fffdf9;
+      border-color: #ffffff75;
+      background: #18211d38;
+      font-size: 13px;
+      backdrop-filter: blur(8px);
+    }
+
+    .memory-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .music-toggle {
+      width: 44px;
+      min-width: 44px;
+      padding: 8px;
+      border-radius: 50%;
+      font-size: 19px;
+    }
+
+    .memory-bottom {
+      padding-bottom: clamp(0px, 2vh, 24px);
+    }
+
+    .memories.is-ending .memory-bottom { text-align: center; }
+
+    .memories.is-ending .memory-title {
+      margin-bottom: 18px;
+      color: #f2d8ca;
+      font-size: clamp(24px, 4vw, 38px);
+      letter-spacing: 0;
+    }
+
+    .memories.is-ending .memory-caption {
+      margin-inline: auto;
+      font-size: clamp(25px, 4vw, 46px);
+    }
+
+    .memory-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 12px;
+      color: #f2d8ca;
+      font: 12px "Trebuchet MS", sans-serif;
+      letter-spacing: 0;
+    }
+
+    .memory-title::before,
+    .memories.is-ending .memory-title::after {
+      width: 28px;
+      height: 1px;
+      background: #f2d8caa6;
+      content: "";
+    }
+
+    .memories.is-ending .memory-title { justify-content: center; }
+
+    .memory-caption {
+      max-width: 860px;
+      min-height: 2.8em;
+      margin: 0;
+      font-size: clamp(24px, 3.5vw, 42px);
+      line-height: 1.42;
+      text-shadow: 0 2px 24px #0005;
+      text-wrap: pretty;
+    }
+
+    .memory-progress {
+      height: 3px;
+      margin: 26px 0 18px;
+      overflow: hidden;
+      border-radius: 3px;
+      background: #ffffff4a;
+    }
+
+    .memory-progress-fill {
+      width: 0;
+      height: 100%;
+      background: #f2d8ca;
+      border-radius: inherit;
+      transition: width 350ms ease;
+    }
+
+    .memory-controls {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .memory-controls button {
+      min-width: 124px;
+      min-height: 44px;
+      padding: 10px 15px;
+      color: #fffdf9;
+      border-color: #ffffff75;
+      background: #18211d38;
+      font-size: 14px;
+      backdrop-filter: blur(8px);
+    }
+
+    .memory-controls button:hover,
+    .memory-return:hover { background: #fffdf933; }
+
+    .memory-controls button:hover:not(:disabled) { transform: translateY(-2px); }
+
+    .memory-controls button:disabled {
+      opacity: .42;
+      cursor: default;
+    }
+
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float-up {
+      from { opacity: 1; transform: translateY(0) scale(.7) rotate(-8deg); }
+      to { opacity: 0; transform: translateY(-110px) scale(1.35) rotate(12deg); }
+    }
+
+    @media (max-width: 680px) {
+      .letter { padding: 30px 24px 42px; }
+      .letter::before { inset: 18% 0 0; background: linear-gradient(0deg, #18211de8 0%, #18211d2b 82%, transparent 100%); }
+      .photo { background-position: 52% center; }
+      .photo-note { top: 24px; right: 20px; bottom: auto; max-width: 190px; font-size: 14px; }
+      .eyebrow { margin-bottom: 15px; }
+      h1 { margin-bottom: 17px; }
+      .question { margin-top: 19px; }
+      .actions { margin-top: 22px; }
+      .memories { padding: 22px 22px 30px; }
+      .memory-shade { background: linear-gradient(180deg, #101712b8 0%, #10171212 34%, #10171235 54%, #101712ed 100%); }
+      .memory-caption { font-size: clamp(23px, 7vw, 32px); }
+      .memory-progress { margin: 20px 0 14px; }
+      .memory-controls button { min-width: 116px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="letter" aria-labelledby="title">
+      <p class="eyebrow">A little note, just for you</p>
+      <h1 id="title">親愛的莊佾昀</h1>
+      <p class="message">跟妳在一起的每一天都很快樂。我知道妳一直很在乎我，也知道我們各自都有很多事要忙，但只要有妳在，再平凡的日子很特別。我想一直陪在妳身邊，跟妳一起走下去。</p>
+      <p class="question">妳願不願意跟我在一起？</p>
+      <div class="actions" id="actions">
+        <button id="yes-button" type="button">要！</button>
+        <button id="no-button" type="button" aria-label="不要（才不讓妳按到）">不要</button>
+      </div>
+      <p class="reply" id="reply" aria-live="polite"></p>
+    </section>
+    <div class="photo" role="img" aria-label="我們的封面合照">
+      <span class="photo-note">想把以後的每一天，也分享給妳。</span>
+    </div>
+    <section class="memories" id="memories" aria-label="我們的回憶" aria-live="polite">
+      <img class="memory-backdrop" id="memory-backdrop" alt="" aria-hidden="true">
+      <img class="memory-image" id="memory-image" alt="">
+      <div class="memory-shade" aria-hidden="true"></div>
+      <header class="memory-top">
+        <div>
+          <p class="memory-kicker">OUR LITTLE STORY</p>
+          <p class="memory-count" id="memory-count"></p>
+        </div>
+        <div class="memory-actions">
+          <button class="memory-return music-toggle" id="music-toggle" type="button" aria-label="播放背景音樂" title="播放背景音樂">♪</button>
+          <button class="memory-return" id="memory-return" type="button">回到告白</button>
+        </div>
+      </header>
+      <div class="memory-bottom">
+        <p class="memory-title" id="memory-title"></p>
+        <p class="memory-caption" id="memory-caption"></p>
+        <div class="memory-progress" role="progressbar" aria-label="回憶播放進度" aria-valuemin="1" aria-valuemax="13" aria-valuenow="1">
+          <div class="memory-progress-fill" id="memory-progress-fill"></div>
+        </div>
+        <div class="memory-controls">
+          <button id="previous-memory" type="button" aria-label="上一張回憶">← 上一張</button>
+          <button id="next-memory" type="button" aria-label="下一張回憶">下一張 →</button>
+        </div>
+      </div>
+    </section>
+    <audio id="background-music" src="./第一次%20光良%EF%BC%88%E6%AD%8C%E8%A9%9E%E7%89%88%EF%BC%89.mp3" preload="auto"></audio>
+  </main>
+
+  <script>
+    const page = document.querySelector(".page");
+    const actions = document.querySelector("#actions");
+    const noButton = document.querySelector("#no-button");
+    const yesButton = document.querySelector("#yes-button");
+    const memoryImage = document.querySelector("#memory-image");
+    const memoryBackdrop = document.querySelector("#memory-backdrop");
+    const memoryTitle = document.querySelector("#memory-title");
+    const memoryCaption = document.querySelector("#memory-caption");
+    const memoryCount = document.querySelector("#memory-count");
+    const memoryProgress = document.querySelector(".memory-progress");
+    const memoryProgressFill = document.querySelector("#memory-progress-fill");
+    const previousMemoryButton = document.querySelector("#previous-memory");
+    const nextMemoryButton = document.querySelector("#next-memory");
+    const memoryReturnButton = document.querySelector("#memory-return");
+    const backgroundMusic = document.querySelector("#background-music");
+    const musicToggle = document.querySelector("#music-toggle");
+    const memories = [
+      { image: "封面合照.jpg", title: "我們的合照", caption: "有妳的地方，就是我最喜歡的風景。" },
+      { image: "第一次一起做火車.jpg", title: "第一次一起搭火車去台南", caption: "窗外的風景一路變換，而妳一直是我最喜歡的那一幕。" },
+      { image: "一起吃早餐.jpg", title: "一起吃早餐", caption: "和妳一起迎接早晨，連平凡的一天都變得值得期待。" },
+      { image: "一起吃冰.jpg", title: "一起吃冰", caption: "那天的冰很甜，但和妳分享的心情更甜。" },
+      { image: "一起吃後院.jpg", title: "一起吃後院", caption: "有妳坐在對面，這一餐就成了我想收藏的日常。" },
+      { image: "一起吃甜蝦.jpg", title: "從宜蘭帶來的甜蝦", caption: "好吃的想和妳一起嚐，喜歡的日子也想和妳一起過。" },
+      { image: "一起打麻將.jpg", title: "一起打麻將", caption: "輸贏都不重要，和妳一起笑到忘記時間才最重要。" },
+      { image: "一起看星星.jpg", title: "一起看星星", caption: "那晚的星星很多，而我最想收藏的是和妳一起看的這一刻。" },
+      { image: "台南玩.jpg", title: "一起去台南玩", caption: "一起走過的小巷、吃過的美食，都變成了我最喜歡的旅行。" },
+      { image: "穿那麼漂亮跟誰約會.jpg", title: "今天穿這麼漂亮", caption: "妳今天這麼好看，是要跟誰約會呀？" },
+      { image: "長腿妹妹.jpg", title: "長腿妹妹", caption: "第一張一起的合照。" },
+      { image: "同甘共苦.jpg", title: "一起同甘共苦", caption: "不管日子甜或苦，只要有妳在身邊，我就有勇氣一起走下去。" },
+      { image: "封面合照.jpg", title: "未完待續", caption: "之後的日子，希望都是妳陪著我過下去。", ending: true }
+    ];
+    let memoryIndex = 0;
+    let slideshowTimer = null;
+
+    function stopSlideshow() {
+      window.clearInterval(slideshowTimer);
+      slideshowTimer = null;
+    }
+
+    function startSlideshow() {
+      stopSlideshow();
+      slideshowTimer = window.setInterval(() => {
+        if (memoryIndex >= memories.length - 1) {
+          stopSlideshow();
+          return;
+        }
+        showMemory(memoryIndex + 1);
+      }, 4000);
+    }
+
+    function updateMusicButton(isPlaying) {
+      musicToggle.textContent = isPlaying ? "♫" : "♪";
+      musicToggle.setAttribute("aria-label", isPlaying ? "暫停背景音樂" : "播放背景音樂");
+      musicToggle.title = isPlaying ? "暫停背景音樂" : "播放背景音樂";
+    }
+
+    function playBackgroundMusic() {
+      backgroundMusic.play().catch(() => {
+        musicToggle.setAttribute("aria-label", "重新播放背景音樂");
+        musicToggle.title = "重新播放背景音樂";
+      });
+    }
+
+    function returnToConfession() {
+      stopSlideshow();
+      backgroundMusic.pause();
+      backgroundMusic.currentTime = 0;
+      page.classList.remove("is-playing");
+    }
+
+    function showMemory(index) {
+      memoryIndex = index;
+      const memory = memories[memoryIndex];
+      const current = memoryIndex + 1;
+      const imageSource = `love%E7%85%A7%E7%89%87/${encodeURIComponent(memory.image)}`;
+      memoryImage.classList.remove("is-loaded");
+      memoryImage.onload = () => memoryImage.classList.add("is-loaded");
+      memoryImage.src = imageSource;
+      memoryBackdrop.src = imageSource;
+      memoryImage.alt = memory.title;
+      memoryTitle.textContent = memory.title;
+      memoryCaption.textContent = memory.caption;
+      memoryCount.innerHTML = `${String(current).padStart(2, "0")} <span>/ ${String(memories.length).padStart(2, "0")}</span>`;
+      memoryProgress.setAttribute("aria-valuemax", String(memories.length));
+      memoryProgress.setAttribute("aria-valuenow", String(current));
+      memoryProgressFill.style.width = `${(current / memories.length) * 100}%`;
+      document.querySelector("#memories").classList.toggle("is-ending", Boolean(memory.ending));
+      previousMemoryButton.disabled = memoryIndex === 0;
+      nextMemoryButton.textContent = memoryIndex === memories.length - 1 ? "再看一次 ↺" : "下一張 →";
+      nextMemoryButton.setAttribute("aria-label", memoryIndex === memories.length - 1 ? "從第一張重新播放" : "下一張回憶");
+      if (memoryIndex === memories.length - 1) stopSlideshow();
+    }
+
+    function dodgeButton() {
+      const bounds = actions.getBoundingClientRect();
+      const buttonBounds = noButton.getBoundingClientRect();
+      const maxX = Math.max(0, bounds.width - buttonBounds.width);
+      const maxY = 110;
+      const x = Math.random() * maxX;
+      const y = (Math.random() - 0.5) * maxY;
+
+      noButton.style.position = "relative";
+      noButton.style.left = `${x}px`;
+      noButton.style.top = `${y}px`;
+    }
+
+    noButton.addEventListener("pointerenter", dodgeButton);
+    noButton.addEventListener("touchstart", (event) => {
+      event.preventDefault();
+      dodgeButton();
+    }, { passive: false });
+    noButton.addEventListener("focus", dodgeButton);
+    noButton.addEventListener("click", dodgeButton);
+
+    yesButton.addEventListener("click", () => {
+      page.classList.add("is-playing");
+      showMemory(0);
+      startSlideshow();
+      backgroundMusic.currentTime = 0;
+      playBackgroundMusic();
+
+      for (let index = 0; index < 18; index += 1) {
+        const heart = document.createElement("span");
+        heart.className = "heart";
+        heart.textContent = index % 2 ? "♥" : "♡";
+        heart.style.left = `${8 + Math.random() * 84}vw`;
+        heart.style.top = `${35 + Math.random() * 45}vh`;
+        heart.style.color = index % 2 ? "#bc5264" : "#d78b8b";
+        heart.style.fontSize = `${18 + Math.random() * 24}px`;
+        document.body.append(heart);
+        heart.addEventListener("animationend", () => heart.remove(), { once: true });
+      }
+    });
+
+    previousMemoryButton.addEventListener("click", () => {
+      if (memoryIndex > 0) {
+        showMemory(memoryIndex - 1);
+        startSlideshow();
+      }
+    });
+
+    nextMemoryButton.addEventListener("click", () => {
+      showMemory(memoryIndex === memories.length - 1 ? 0 : memoryIndex + 1);
+      startSlideshow();
+    });
+
+    musicToggle.addEventListener("click", () => {
+      if (backgroundMusic.paused) {
+        playBackgroundMusic();
+      } else {
+        backgroundMusic.pause();
+      }
+    });
+
+    backgroundMusic.addEventListener("play", () => updateMusicButton(true));
+    backgroundMusic.addEventListener("pause", () => updateMusicButton(false));
+    backgroundMusic.addEventListener("ended", () => {
+      if (!page.classList.contains("is-playing")) return;
+      backgroundMusic.currentTime = 0;
+      playBackgroundMusic();
+    });
+
+    memoryReturnButton.addEventListener("click", returnToConfession);
+
+    document.addEventListener("keydown", (event) => {
+      if (!page.classList.contains("is-playing")) return;
+      if (event.key === "ArrowLeft" && memoryIndex > 0) {
+        showMemory(memoryIndex - 1);
+        startSlideshow();
+      }
+      if (event.key === "ArrowRight") {
+        showMemory(memoryIndex === memories.length - 1 ? 0 : memoryIndex + 1);
+        startSlideshow();
+      }
+      if (event.key === "Escape") {
+        returnToConfession();
+      }
+    });
+  </script>
+</body>
+</html>
